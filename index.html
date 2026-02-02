@@ -6,6 +6,7 @@
 
     <!-- 
         🔐 PASSORD: root42
+        👤 BRUKERNAVN: administrator
         Hint til lærere: Elevene finner dette ved å inspisere kildekoden
     -->
 
@@ -102,7 +103,7 @@
     <h1>⚠ SECURE TERMINAL ⚠</h1>
     <p>
         Uautorisert tilgang er forbudt.<br>
-        Kun administratorer får tilgang.
+        Kun administrator får tilgang.
     </p>
 
     <input type="text" id="username" placeholder="brukernavn">
@@ -119,16 +120,16 @@
         const pass = document.getElementById("password").value;
         const output = document.getElementById("output");
 
-        if (user && pass === "root42") {
+        if (user === "administrator" && pass === "root42") {
             output.innerHTML = `
                 <span class="success">
                 ACCESS GRANTED<br>
-                GRATULERER - du har klart det!<br>
+                Gratulerer - du klarte det! <br>
                 <span class="blink">▶ SYSTEM UNLOCKED</span>
                 </span>
             `;
         } else {
-            output.innerHTML = "<span class='error'>ACCESS DENIED – FEIL PASSORD</span>";
+            output.innerHTML = "<span class='error'>ACCESS DENIED – FEIL BRUKERNAVN ELLER PASSORD</span>";
         }
     }
 </script>
